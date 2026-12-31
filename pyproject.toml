@@ -7,6 +7,7 @@ name = "rplab"
 description = "A planning layer for roleplay chats: an OpenAI-compatible server in front of any model"
 readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT"
 dependencies = []
 dynamic = ["version"]
 keywords = ["roleplay", "llm", "openai-compatible", "sillytavern"]

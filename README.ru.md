@@ -43,3 +43,7 @@ rplab serve
 Подробная документация на английском: [как это работает](docs/how-it-works.md), [настройка](docs/configuration.md),
 [подключение чатов](docs/clients.md), [API](docs/api.md), [свои промпты](docs/prompts.md),
 [решение проблем](docs/troubleshooting.md).
+
+## Лицензия
+
+[MIT](LICENSE)

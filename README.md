@@ -102,3 +102,7 @@ also has the text of errors returned by the writer's provider, and some provider
 - [Troubleshooting](docs/troubleshooting.md)
 - [Contributing](CONTRIBUTING.md)
 - [Кратко по-русски](README.ru.md)
+
+## License
+
+[MIT](LICENSE)
