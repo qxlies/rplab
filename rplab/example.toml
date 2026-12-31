@@ -1,0 +1,32 @@
+# RP Lab configuration. Every setting that is left out keeps its default: see docs/configuration.md.
+
+[server]
+host = "127.0.0.1"          # 0.0.0.0 lets other machines in and then needs a token
+port = 8090
+# token_env = "RPLAB_TOKEN" # clients send it as their API key
+
+# Any API with POST {base_url}/chat/completions.
+[providers.main]
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "RPLAB_API_KEY"
+
+# [providers.local]
+# base_url = "http://127.0.0.1:11434/v1"
+
+# The helpers shared by all models below. A role without a model uses the writer.
+# A small, fast model does well as delta, cold, state and cards.
+[defaults.roles]
+# planner = { model = "vendor/strong-model", effort = "low" }
+# delta   = { model = "vendor/fast-model", effort = "low" }
+# cold    = { model = "vendor/fast-model", effort = "low" }
+# state   = { model = "vendor/fast-model", effort = "low" }
+# cards   = { model = "vendor/fast-model", effort = "low" }
+
+# One entry per model id that clients can choose.
+[[models]]
+id = "my-roleplay"
+writer = "vendor/writer-model"
+# defaults = { temperature = 0.9 }   # used when the client sends nothing
+# set = { reasoning_effort = "low" } # wins over the client
+# reserve = ["actions", "dialogue", "thoughts"]
+# plan_note = "Slow burn. Leave room for the user to react."

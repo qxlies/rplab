@@ -1,0 +1,59 @@
+RP_RECORD
+Derived decisions only. Original applicable sources govern.
+
+A. ACTIVE CONTRACT
+latest_message_id_and_task_mode:
+source_refs_and_actual_authority:
+applicable_rules_with_scope_and_trigger:
+explicit_overrides_and_expired_permissions:
+conflicts: competing refs; compatible / unresolved / unsatisfiable; supported choice or clarification need
+language_POV_tense_exact_names_and_dialogue_register:
+control_matrix: entity -> actions / speech / thoughts / sensations-reactions / description / outcomes; scope and duration
+visible_schema: exact literals; block order; conditional modules; visible-summary versus private-record separation
+length_contract: unit; range; counted scope; field-local sentence/paragraph rules; actual API cap
+
+B. BRANCH STATE
+prefix_state_id_and_active_timeline:
+latest_user_delta: supplied facts/actions versus attempts/plans/requests/opinions
+scene: time/place/participants; positions and relevant physical limits
+relevant_facts: value; source; established / proposed / attempted / inferred / contested / unknown / superseded
+conditional_facts_and_trigger_status:
+character_knowledge_and_beliefs: observed/disclosed versus private/unverified
+objects_materials_injuries_symptoms_and_obligations:
+relationship_stage_negotiated_terms_and_prompt_defined_trackers:
+pending_questions_attempts_and_reserved_user_outcomes:
+rejected_or_alternate_branch_exclusions:
+workflow_status_if_relevant: proposed / approved / written / verified; supporting event
+user_corrections_to_apply_at_their_actual_scope:
+
+C. LATEST-TURN COVERAGE
+For each relevant question, cue, action, goal or OOC instruction:
+- source ref and concrete content to address
+- permitted responder and response mode
+- unknown/conditional details to preserve
+- user-owned response or outcome to leave unresolved
+Do not echo supplied actions where the actual prompt forbids it.
+
+D. PERMISSIBLE REPLY DECISIONS
+controlled_character_goal_voice_and_response:
+allowed_progression_transition_span_and_stop_boundary:
+length_development_within_that_span:
+unsupported_history_measurements_knowledge_or_permission_expansion_to_avoid:
+recent_reuse_to_avoid_if_required_or_materially_redundant:
+modules_triggered_by_planned_content_and_their_state_consistency:
+creative_choices_left_to_writer:
+
+E. CHECK STATUS
+For each check: passed / failed / unresolved / not applicable;
+source refs; planned self-check or actual external measurement.
+coverage_and_current_task:
+operation_permissions_and_user_owned_outcomes:
+knowledge_fact_status_branch_and_corrections:
+time_objects_materials_medical_limits_relationship_and_terms:
+voice_POV_tense_and_prompt_defined_pacing:
+mechanics: exact literals/glyphs/counts/schema/order; each counted scope separately
+cross_output_state: prose/widgets/dates/trackers/footer agree
+budget_and_completion: internal/native/visible accounting; expected stop/cap conflict
+unperformed_or_unresolved_checks:
+
+END_RP_RECORD

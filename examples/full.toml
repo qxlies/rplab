@@ -1,0 +1,126 @@
+# Every section RP Lab understands. The [defaults.pipeline] and [defaults.writer_options]
+# values are the built-in defaults, so you only need the lines you change.
+
+default_provider = "main"
+log_level = "INFO"
+# prompts_dir = "prompts"          # your own versions of single prompt files
+
+[server]
+host = "127.0.0.1"
+port = 8090
+token_env = "RPLAB_TOKEN"          # or token = "..."; required when host is not local
+trust_user_header = false          # behind your own gateway: take the user from user_header
+user_header = "X-RPLab-User"
+allow_request_presets = true       # clients may send their own settings with a request
+dynamic_models = true              # "rplab/<model id>" works for any writer
+model_prefix = "rplab/"
+cors_origins = []                  # web pages that may call this server, or ["*"]
+max_concurrency = 16               # calls to providers at the same time
+max_body_mb = 64
+keepalive_s = 5
+drain_s = 120                      # how long a stopping server waits for running replies
+
+# [server.tokens]                  # one token per person; prepared plans are never shared
+# ann = { token_env = "ANN_TOKEN" }
+
+[providers.main]
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "RPLAB_API_KEY"
+# headers = { "X-Title" = "My chat" }
+stream_usage = true                # ask for token counts in streams
+unary_models = []                  # models that only answer without streaming
+timeout_s = 900
+first_byte_s = 90                  # a silent connection is retried after this
+
+[providers.local]
+base_url = "http://127.0.0.1:11434/v1"
+
+# ---------------------------------------------------------------- shared by every model
+
+[defaults]
+plan_note = ""                     # your wishes for the planner, in plain words
+wishes = []                        # scene, voice, plot
+reserve = []                       # actions, dialogue, thoughts: what stays with the user
+
+[defaults.defaults]                # generation settings for requests that do not set them
+# temperature = 0.9
+
+[defaults.set]                     # settings that win over the request
+# reasoning_effort = "low"
+
+[defaults.pipeline]
+planner = "split"                  # split | direct | self | inline | steer | none (docs/how-it-works.md)
+ledger = true                      # collect the prompt's rules into a checklist
+scene_summary = true               # summarise the scene from the history
+cold_planner = true                # make a whole record at once when nothing was prepared
+prepare_next = true                # plan the next turn in the background after each reply
+prepare_rerolls = true             # after a second answer to one message, prepare what further rerolls share
+reuse_plan_after_failure = true    # an identical request after a writer failure reuses its record
+retry_reuse_s = 90                 # for how long
+helper_budget_s = 90               # the longest the reply waits for helpers; 0 = no limit
+cards_wait_s = 0                   # wait for rule cards of new prompt blocks; 0 = make them in the background
+concise_over_chars = 0             # ask for a shorter record above this conversation size; 0 = never
+opening_exchanges = 0              # use the opening form of the summary for the first N exchanges
+max_context_chars = 420000         # conversation text a helper reads; the middle is cut first
+max_record_chars = 8000
+max_delta_chars = 6000
+max_state_chars = 4000
+min_block_chars = 300              # prompt blocks shorter than this get no card
+max_block_chars = 180000           # nor do longer ones
+checks = "off"                     # off | check | repair
+cache_entries = 2000               # prepared records and summaries kept in memory
+cards_cache_mb = 32                # rule cards kept in memory
+
+[defaults.writer_options]
+attempts = 3                       # tries before any visible text
+retry_budget_s = 360               # no new try after this long
+reasoning_allowance = 6000         # tokens added to the client's cap for hidden reasoning; 0 = pass the cap as it is
+chars_per_token = 4                # turns that cap into a limit on visible text
+note_role = "system"               # system | user | append (to the last user message)
+voice_note = true                  # remind the writer of voices and speech
+notes = []                         # your own lines at the end of the private note
+drop_note_on_refusal = true        # one try without the note when the provider refuses the request
+
+# A role without a model is done by the writer.
+[defaults.roles.planner]           # prepares the next record while the user reads
+model = "vendor/strong-model"
+effort = "low"
+max_tokens = 32000
+fallbacks = ["vendor/other-model"]
+
+[defaults.roles.delta]             # fits a prepared record to the newest message
+model = "vendor/fast-model"
+effort = "low"
+style = "plain"                    # standard | plain | compact
+
+[defaults.roles.cold]              # a whole record when nothing was prepared
+model = "vendor/fast-model"
+effort = "low"
+style = "framed"                   # full | framed | concise | compact
+
+[defaults.roles.state]             # the scene summary
+model = "vendor/fast-model"
+
+[defaults.roles.cards]             # reads each prompt block once
+model = "vendor/fast-model"
+# params = { temperature = 0.2 }
+
+[defaults.roles.checks]            # only used when pipeline.checks is on
+model = "vendor/fast-model"
+
+# ---------------------------------------------------------------- what clients see
+
+[[models]]
+id = "story"
+writer = "vendor/writer-model"
+reserve = ["dialogue", "thoughts"]
+
+[[models]]
+id = "story-quick"
+writer = "vendor/writer-model"
+pipeline = { helper_budget_s = 12, cards_wait_s = 0 }
+
+[[models]]
+id = "story-local"
+writer = { provider = "local", model = "my-local-model" }
+pipeline = { planner = "steer", scene_summary = false }

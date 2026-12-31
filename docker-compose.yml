@@ -1,0 +1,16 @@
+services:
+  rplab:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8090:8090"
+    environment:
+      RPLAB_TOKEN: ${RPLAB_TOKEN:?set it in .env, clients send it as their API key}
+      RPLAB_API_KEY: ${RPLAB_API_KEY:-}
+      RPLAB_BASE_URL: ${RPLAB_BASE_URL:-}
+      RPLAB_WRITER: ${RPLAB_WRITER:-}
+      RPLAB_HELPER: ${RPLAB_HELPER:-}
+    # For more than one model, use a file instead of the variables above:
+    # volumes:
+    #   - ./rplab.toml:/config/rplab.toml:ro
+    stop_grace_period: 130s
